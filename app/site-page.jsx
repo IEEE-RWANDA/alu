@@ -152,13 +152,13 @@ export default function SitePage({ view = "home" }) {
           </div>
           <div className="about-copy">
             <p>
-              The proposed IEEE ALU Student Branch is a student community at African
+              The IEEE ALU Student Branch is a student community at African
               Leadership University in Kigali. We’re here to make learning
               together, exchanging ideas, and finding collaborators part of
               campus life.
             </p>
             <p>
-              Our student branch petition is pending IEEE approval. As we get started, you can help shape our activities—whatever your
+              We are an officially approved IEEE student branch. As we get started, you can help shape our activities—whatever your
               experience or area of study.
             </p>
           </div>
@@ -547,9 +547,9 @@ export default function SitePage({ view = "home" }) {
                 <span aria-hidden="true">+</span>
               </summary>
               <p>
-                Yes—ideas will help shape our first activities. Our branch
-                contact channel will be added here when it’s ready, so you can
-                share your suggestion with the organising team.
+                Yes—ideas will help shape our first activities. Send a message
+                to the organising team on{" "}
+                <a href="https://www.linkedin.com/showcase/ieee-alu-student-branch/" target="_blank" rel="noopener noreferrer">our LinkedIn page</a>.
               </p>
             </details>
           </div>
@@ -595,11 +595,7 @@ export default function SitePage({ view = "home" }) {
           </div>
           <div>
             <h3>Stay connected</h3>
-            <p>
-              Branch contact channels
-              <br />
-              will be announced here.
-            </p>
+            <a href="https://www.linkedin.com/showcase/ieee-alu-student-branch/" target="_blank" rel="noopener noreferrer">IEEE ALU on LinkedIn</a>
             <a href="https://www.ieeerwanda.org/contact">Contact IEEE Rwanda</a>
           </div>
         </div>
@@ -662,9 +658,10 @@ export default function SitePage({ view = "home" }) {
         <div className="signup-note">
           <strong>Membership details are coming soon.</strong>
           <p>
-            Our signup link and contact channel haven’t been announced yet. This
-            selection is only for exploring the site; it does not register you
-            or send your details.
+            Our signup link hasn’t been announced yet. Follow{" "}
+            <a href="https://www.linkedin.com/showcase/ieee-alu-student-branch/" target="_blank" rel="noopener noreferrer">IEEE ALU on LinkedIn</a>{" "}
+            for updates. This selection is only for exploring the site; it does
+            not register you or send your details.
           </p>
         </div>
       </dialog>
