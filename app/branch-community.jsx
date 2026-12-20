@@ -2,9 +2,18 @@
 
 import { useState } from "react";
 
-// Faculty names and roles supplied from the branch petition; portraits are pending.
+// To update the team: edit the lists below. Photos live in public/assets/people/ (square, ~400px).
+// Anyone without a photo shows their initials instead.
 const groups = [
-  { id: "students", label: "Student leaders", roles: ["Branch chair", "Vice chair", "Secretary", "Treasurer"].map(role => ({ role })) },
+  { id: "students", label: "Executive committee", roles: [
+    { name: "Tsungirirai Machingura", role: "Chairperson", initials: "TM", photo: "/assets/people/tsungirirai-machingura.jpg" },
+    { name: "Obichukwu Nwosu", role: "Vice Chair", initials: "ON", photo: "/assets/people/obichukwu-nwosu.jpg" },
+    { name: "Benson Maina", role: "Secretary", initials: "BM", photo: "/assets/people/benson-maina.jpg" },
+    { name: "Paul Masamvu", role: "Treasurer", initials: "PM", photo: "/assets/people/paul-masamvu.jpg" },
+    { name: "Gold Adaobi Cole-Okafor", role: "Web Master", initials: "GC", photo: "/assets/people/gold-adaobi-cole-okafor.jpg" },
+    { name: "David Parsley", role: "Programs Manager", initials: "DP", photo: "/assets/people/david-parsley.jpg" },
+    { name: "Mike Banda", role: "Graphic Designer", initials: "MB", photo: "/assets/people/mike-banda.jpg" },
+  ] },
   { id: "faculty", label: "Faculty & support", roles: [
     { name: "Binusha Balachandran", role: "Institution department head", initials: "BB" },
     { name: "Martin Wairimu", role: "Student branch counselor", initials: "MW" },
@@ -13,7 +22,10 @@ const groups = [
   ] },
 ];
 
-function AvatarPlaceholder({ initials }) {
+function AvatarPlaceholder({ initials, photo, name }) {
+  if (photo) {
+    return <img src={photo} alt={name} width="400" height="400" loading="lazy" className="mx-auto size-28 rounded-full object-cover sm:size-32" />;
+  }
   return (
     <div className="mx-auto flex size-28 items-center justify-center rounded-full bg-[#e8f0f4] text-[#8da9b9] sm:size-32" aria-hidden="true">
       {initials ? <span className="text-3xl font-semibold tracking-tight text-[var(--blue)]">{initials}</span> : <svg viewBox="0 0 100 100" className="size-24" fill="currentColor">
@@ -41,7 +53,7 @@ export default function BranchCommunity({ section }) {
       {section === "people" && <section className="section border-b border-[var(--line)]" id="team" aria-labelledby="people-title">
         <div className="eyebrow">LEADERSHIP</div>
         <h1 className="page-title" id="people-title">Branch leadership.</h1>
-        <p className="mt-5 max-w-xl text-sm">Meet the faculty supporting our student branch petition. Student leadership details will be announced here.</p>
+        <p className="mt-5 max-w-xl text-sm">Meet the 2026/2027 executive committee and the faculty who support the IEEE ALU Student Branch.</p>
         <div role="tablist" aria-label="Branch team" className="mt-9 flex gap-7 border-b border-[var(--line)]">
           {groups.map((group, index) => (
             <button key={group.id} id={`tab-${group.id}`} role="tab" aria-selected={active === index} aria-controls={`panel-${group.id}`} tabIndex={active === index ? 0 : -1} onClick={() => setActive(index)} onKeyDown={(event) => switchTab(event, index)} className={`border-b-2 bg-transparent pb-3 text-[13px] font-semibold ${active === index ? "border-[var(--blue)] text-[var(--blue)]" : "border-transparent text-[var(--muted)]"}`}>
@@ -54,13 +66,13 @@ export default function BranchCommunity({ section }) {
             <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-10 md:grid-cols-4">
               {group.roles.map((person, roleIndex) => (
                 <article key={`${group.id}-${roleIndex}`} className="text-center">
-                  <AvatarPlaceholder initials={person.initials} />
+                  <AvatarPlaceholder initials={person.initials} photo={person.photo} name={person.name} />
                   <h3 className="mt-5 !text-[18px]">{person.name || person.role}</h3>
                   <p className="mt-2 text-xs">{person.name ? person.role : "To be announced"}</p>
                 </article>
               ))}
             </div>
-            <p className="text-[11px]">{group.id === "faculty" ? "All four have endorsed the student branch petition, which is pending IEEE approval. Portraits will be added when available." : "Proposed role placeholders. Names, appointments, and portraits will be added once confirmed."}</p>
+            <p className="text-[11px]">{group.id === "faculty" ? "All four endorsed the student branch petition, which IEEE has approved." : "Leadership team 2026/2027."}</p>
           </div>
         ))}
       </section>}
