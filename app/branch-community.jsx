@@ -15,10 +15,10 @@ const groups = [
     { name: "Mike Banda", role: "Graphic Designer", initials: "MB", photo: "/assets/people/mike-banda.jpg" },
   ] },
   { id: "faculty", label: "Faculty & support", roles: [
-    { name: "Binusha Balachandran", role: "Institution department head", initials: "BB" },
-    { name: "Martin Wairimu", role: "Student branch counselor", initials: "MW" },
-    { name: "Hubert Apana", role: "Branch counselor", initials: "HA" },
-    { name: "Simeon Nsabiyumva", role: "Branch counselor", initials: "SN" },
+    { name: "Binusha Balachandran", role: "Institution department head", initials: "BB", photo: "/assets/people/binusha-balachandran.jpg" },
+    { name: "Martin Wairimu", role: "Student branch counselor", initials: "MW", photo: "/assets/people/martin-wairimu.jpg" },
+    { name: "Hubert Apana", role: "Branch counselor", initials: "HA", photo: "/assets/people/hubert-apana.jpg" },
+    { name: "Simeon Nsabiyumva", role: "Branch counselor", initials: "SN", photo: "/assets/people/simeon-nsabiyumva.jpg" },
   ] },
 ];
 
