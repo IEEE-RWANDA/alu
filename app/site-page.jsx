@@ -100,9 +100,17 @@ export default function SitePage({ view = "home" }) {
       </header>
       <main id="main">
 {view === "home" && <>
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-copy py-[45px]">
-            <div className="eyebrow">IEEE AT AFRICAN LEADERSHIP UNIVERSITY</div>
+        <section className="hero-banner" aria-labelledby="hero-title">
+          <img
+            className="hero-banner-photo"
+            src="/assets/photos/alu-community.jpg"
+            alt="Students seated together during an IEEE gathering at African Leadership University"
+            width="1600"
+            height="1069"
+            fetchPriority="high"
+          />
+          <div className="hero-banner-copy">
+            <div className="hero-banner-eyebrow">IEEE ALU Student Branch</div>
             <h1 id="hero-title">
               A place to learn.
               <br />A community
@@ -113,33 +121,24 @@ export default function SitePage({ view = "home" }) {
               We’re bringing ALU students together to explore technology, share
               what we know, and work on ideas that matter.
             </p>
-            <div className="hero-actions flex items-center gap-[27px] mt-[31px]">
-              <button
-                className="button inline-flex items-center justify-center px-[25px] py-[14px] border border-[var(--blue)] rounded text-white bg-[var(--blue)] text-[13px] font-[650] transition-colors hover:bg-[var(--navy)]"
-                onClick={() => openJoin()}
-              >
+            <div className="hero-banner-actions">
+              <button className="hero-banner-button" onClick={() => openJoin()}>
                 Get involved
               </button>
-              <a className="text-link" href="/events/">
+              <a className="hero-banner-link" href="/events/">
                 Explore events
               </a>
             </div>
           </div>
-          <figure className="hero-photo">
-            <img
-              src="/assets/photos/alu-community.jpg"
-              alt="Students seated together during an IEEE gathering at African Leadership University"
-              width="1600"
-              height="1069"
-              fetchPriority="high"
-            />
-            <figcaption>
-              Our community at ALU{" "}
-              <a href="https://www.flickr.com/photos/ieeerwanda/55453197493/">
-                Photo: IEEE Rwanda
-              </a>
-            </figcaption>
-          </figure>
+          <div className="hero-banner-foot">
+            <div>
+              <small>African Leadership University</small>
+              Kigali, Rwanda · IEEE Region 8
+            </div>
+            <a href="https://www.flickr.com/photos/ieeerwanda/55453197493/">
+              Photo: IEEE Rwanda
+            </a>
+          </div>
         </section>
         <section className="about section" id="about">
           <div>
