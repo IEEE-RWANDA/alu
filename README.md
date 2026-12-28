@@ -16,9 +16,17 @@ npm run dev
 ```sh
 npm run build
 npm run preview
-```
 
-The build exports the complete site to `out/`. Preview serves that folder at http://127.0.0.1:4173. Upload the contents of `out/` to the hosting directory for `alu.ieeerwanda.org`. No Node.js server is needed in production. DNS and hosting still need to be configured; this repository does not deploy them automatically.
+The build exports the complete site to `out/`. Preview serves that folder at http://127.0.0.1:4173.
+
+## Deploying
+
+The site deploys automatically through GitHub Actions to Vercel:
+
+- **Pull requests** get a preview deployment (team access to Vercel needed to view it).
+- **Merging into `main`** deploys to production at alu.ieeerwanda.org.
+
+To update the site: make a branch, open a pull request, wait for the "Deploy to Vercel" check to pass, then merge.
 
 ## Editing
 
