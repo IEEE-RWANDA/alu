@@ -2,37 +2,54 @@
 
 import { useState } from "react";
 
-// To update the team: edit the lists below. Photos live in public/assets/people/ (square, ~400px).
-// Anyone without a photo shows their initials instead.
+// To update the team: edit the lists below.
+// - photo: a square photo (about 400x400) in public/assets/people/. Leave it out to show initials.
+// - linkedin: the full profile link, e.g. "https://www.linkedin.com/in/username".
+// - email: just the address, e.g. "name@alustudent.com".
+// Empty linkedin/email values show a faded "coming soon" button.
 const groups = [
   { id: "students", label: "Executive committee", roles: [
-    { name: "Tsungirirai Machingura", role: "Chairperson", initials: "TM", photo: "/assets/people/tsungirirai-machingura.jpg" },
-    { name: "Obichukwu Nwosu", role: "Vice Chair", initials: "ON", photo: "/assets/people/obichukwu-nwosu.jpg" },
-    { name: "Benson Maina", role: "Secretary", initials: "BM", photo: "/assets/people/benson-maina.jpg" },
-    { name: "Paul Masamvu", role: "Treasurer", initials: "PM", photo: "/assets/people/paul-masamvu.jpg" },
-    { name: "Gold Adaobi Cole-Okafor", role: "Web Master", initials: "GC", photo: "/assets/people/gold-adaobi-cole-okafor.jpg" },
-    { name: "David Parsley", role: "Programs Manager", initials: "DP", photo: "/assets/people/david-parsley.jpg" },
-    { name: "Mike Banda", role: "Graphic Designer", initials: "MB", photo: "/assets/people/mike-banda.jpg" },
+    { name: "Tsungirirai Machingura", role: "Chairperson", initials: "TM", photo: "/assets/people/tsungirirai-machingura.jpg", linkedin: "", email: "" },
+    { name: "Obichukwu Nwosu", role: "Vice Chair", initials: "ON", photo: "/assets/people/obichukwu-nwosu.jpg", linkedin: "", email: "" },
+    { name: "Benson Maina", role: "Secretary", initials: "BM", photo: "/assets/people/benson-maina.jpg", linkedin: "", email: "" },
+    { name: "Paul Masamvu", role: "Treasurer", initials: "PM", photo: "/assets/people/paul-masamvu.jpg", linkedin: "", email: "" },
+    { name: "Gold Adaobi Cole-Okafor", role: "Web Master", initials: "GC", photo: "/assets/people/gold-adaobi-cole-okafor.jpg", linkedin: "", email: "" },
+    { name: "David Parsley", role: "Programs Manager", initials: "DP", photo: "/assets/people/david-parsley.jpg", linkedin: "", email: "" },
+    { name: "Mike Banda", role: "Graphic Designer", initials: "MB", photo: "/assets/people/mike-banda.jpg", linkedin: "", email: "" },
   ] },
   { id: "faculty", label: "Faculty & support", roles: [
-    { name: "Binusha Balachandran", role: "Institution department head", initials: "BB", photo: "/assets/people/binusha-balachandran.jpg" },
-    { name: "Martin Wairimu", role: "Student branch counselor", initials: "MW", photo: "/assets/people/martin-wairimu.jpg" },
-    { name: "Hubert Apana", role: "Branch counselor", initials: "HA", photo: "/assets/people/hubert-apana.jpg" },
-    { name: "Simeon Nsabiyumva", role: "Branch counselor", initials: "SN", photo: "/assets/people/simeon-nsabiyumva.jpg" },
+    { name: "Binusha Balachandran", role: "Institution department head", initials: "BB", photo: "/assets/people/binusha-balachandran.jpg", linkedin: "", email: "" },
+    { name: "Martin Wairimu", role: "Student branch counselor", initials: "MW", photo: "/assets/people/martin-wairimu.jpg", linkedin: "", email: "" },
+    { name: "Hubert Apana", role: "Branch counselor", initials: "HA", photo: "/assets/people/hubert-apana.jpg", linkedin: "", email: "" },
+    { name: "Simeon Nsabiyumva", role: "Branch counselor", initials: "SN", photo: "/assets/people/simeon-nsabiyumva.jpg", linkedin: "", email: "" },
   ] },
 ];
 
-function AvatarPlaceholder({ initials, photo, name }) {
-  if (photo) {
-    return <img src={photo} alt={name} width="400" height="400" loading="lazy" className="mx-auto size-28 rounded-full object-cover sm:size-32" />;
+// The round picture at the top of each card: the photo, or initials if there isn't one.
+function CardPhoto({ initials, photo, name }) {
+  return (
+    <div className="team-card-photo">
+      {photo
+        ? <img src={photo} alt={name} width="400" height="400" loading="lazy" />
+        : <span aria-hidden="true">{initials}</span>}
+    </div>
+  );
+}
+
+// A LinkedIn or Email button. Without a link yet, it shows as a faded placeholder.
+function ContactButton({ href, label, name, external }) {
+  if (!href) {
+    return <span className="team-pill is-pending" title={`${label} coming soon`}>{label}</span>;
   }
   return (
-    <div className="mx-auto flex size-28 items-center justify-center rounded-full bg-[#e8f0f4] text-[#8da9b9] sm:size-32" aria-hidden="true">
-      {initials ? <span className="text-3xl font-semibold tracking-tight text-[var(--blue)]">{initials}</span> : <svg viewBox="0 0 100 100" className="size-24" fill="currentColor">
-        <circle cx="50" cy="35" r="15" />
-        <path d="M19 82c0-18 13-29 31-29s31 11 31 29z" />
-      </svg>}
-    </div>
+    <a
+      className={`team-pill ${label === "LinkedIn" ? "is-primary" : ""}`}
+      href={href}
+      aria-label={`${name} on ${label}`}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+    >
+      {label}
+    </a>
   );
 }
 
@@ -63,12 +80,19 @@ export default function BranchCommunity({ section }) {
         </div>
         {groups.map((group, index) => (
           <div key={group.id} id={`panel-${group.id}`} role="tabpanel" aria-labelledby={`tab-${group.id}`} hidden={active !== index} tabIndex={0}>
-            <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-10 md:grid-cols-4">
+            <div className="team-grid">
               {group.roles.map((person, roleIndex) => (
-                <article key={`${group.id}-${roleIndex}`} className="text-center">
-                  <AvatarPlaceholder initials={person.initials} photo={person.photo} name={person.name} />
-                  <h3 className="mt-5 !text-[18px]">{person.name || person.role}</h3>
-                  <p className="mt-2 text-xs">{person.name ? person.role : "To be announced"}</p>
+                <article key={`${group.id}-${roleIndex}`} className="team-card">
+                  <CardPhoto initials={person.initials} photo={person.photo} name={person.name} />
+                  <div className="team-card-body">
+                    {/* \u2011 is a hyphen that never breaks, so "Cole-Okafor" stays on one line. */}
+                    <h3>{person.name.replace(/-/g, "\u2011")}</h3>
+                    <p className="team-card-role">{person.role}</p>
+                    <div className="team-card-links">
+                      <ContactButton href={person.linkedin} label="LinkedIn" name={person.name} external />
+                      <ContactButton href={person.email && `mailto:${person.email}`} label="Email" name={person.name} />
+                    </div>
+                  </div>
                 </article>
               ))}
             </div>
