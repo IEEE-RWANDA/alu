@@ -18,10 +18,10 @@ const groups = [
     { name: "Mike Banda", role: "Graphic Designer", initials: "MB", photo: "/assets/people/mike-banda.jpg", linkedin: "https://www.linkedin.com/in/mike-banda-4a7224445/", email: "" },
   ] },
   { id: "faculty", label: "Faculty & support", roles: [
-    { name: "Binusha Balachandran", role: "Institution department head", initials: "BB", photo: "/assets/people/binusha-balachandran.jpg", linkedin: "", email: "" },
-    { name: "Martin Wairimu", role: "Student branch counselor", initials: "MW", photo: "/assets/people/martin-wairimu.jpg", linkedin: "", email: "" },
-    { name: "Hubert Apana", role: "Branch counselor", initials: "HA", photo: "/assets/people/hubert-apana.jpg", linkedin: "", email: "" },
-    { name: "Simeon Nsabiyumva", role: "Branch counselor", initials: "SN", photo: "/assets/people/simeon-nsabiyumva.jpg", linkedin: "", email: "" },
+    { name: "Binusha Balachandran", role: "Institution department head", initials: "BB", photo: "/assets/people/binusha-balachandran.jpg", linkedin: "https://www.linkedin.com/in/binusha-b-22081274/", email: "" },
+    { name: "Martin Wairimu", role: "Student branch counselor", initials: "MW", photo: "/assets/people/martin-wairimu.jpg", linkedin: "https://www.linkedin.com/in/martin-wairimu-he-him-his-a65b88185/", email: "" },
+    { name: "Hubert Apana", role: "Branch counselor", initials: "HA", photo: "/assets/people/hubert-apana.jpg", linkedin: "https://www.linkedin.com/in/hubert-apana/", email: "" },
+    { name: "Simeon Nsabiyumva", role: "Branch counselor", initials: "SN", photo: "/assets/people/simeon-nsabiyumva.jpg", linkedin: "https://www.linkedin.com/in/simeon-nsabiyumva-1b9bbb75/", email: "" },
   ] },
 ];
 
