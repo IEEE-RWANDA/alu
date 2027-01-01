@@ -9,13 +9,13 @@ import { useState } from "react";
 // Empty linkedin/email values show a faded "coming soon" button.
 const groups = [
   { id: "students", label: "Executive committee", roles: [
-    { name: "Tsungirirai Machingura", role: "Chairperson", initials: "TM", photo: "/assets/people/tsungirirai-machingura.jpg", linkedin: "https://www.linkedin.com/in/tsungi/", email: "" },
-    { name: "Obichukwu Nwosu", role: "Vice Chair", initials: "ON", photo: "/assets/people/obichukwu-nwosu.jpg", linkedin: "https://www.linkedin.com/in/obichukwunwosu/", email: "" },
-    { name: "Benson Maina", role: "Secretary", initials: "BM", photo: "/assets/people/benson-maina.jpg", linkedin: "https://www.linkedin.com/in/benson-maina-66b19b224/", email: "" },
-    { name: "Paul Masamvu", role: "Treasurer", initials: "PM", photo: "/assets/people/paul-masamvu.jpg", linkedin: "https://www.linkedin.com/in/paul-masamvu/", email: "" },
-    { name: "Gold Adaobi Cole-Okafor", role: "Web Master", initials: "GC", photo: "/assets/people/gold-adaobi-cole-okafor.jpg", linkedin: "https://www.linkedin.com/in/gold-adaobi-cole-439827407/", email: "" },
-    { name: "David Parsley", role: "Programs Manager", initials: "DP", photo: "/assets/people/david-parsley.jpg", linkedin: "https://www.linkedin.com/in/parsleydavid/", email: "" },
-    { name: "Mike Banda", role: "Graphic Designer", initials: "MB", photo: "/assets/people/mike-banda.jpg", linkedin: "https://www.linkedin.com/in/mike-banda-4a7224445/", email: "" },
+    { name: "Tsungirirai Machingura", role: "Chairperson", initials: "TM", photo: "/assets/people/tsungirirai-machingura.jpg", linkedin: "https://www.linkedin.com/in/tsungi/", email: "t.machingur@alustudent.com" },
+    { name: "Obichukwu Nwosu", role: "Vice Chair", initials: "ON", photo: "/assets/people/obichukwu-nwosu.jpg", linkedin: "https://www.linkedin.com/in/obichukwunwosu/", email: "o.nwosu@alustudent.com" },
+    { name: "Benson Maina", role: "Secretary", initials: "BM", photo: "/assets/people/benson-maina.jpg", linkedin: "https://www.linkedin.com/in/benson-maina-66b19b224/", email: "b.maina1@alustudent.com" },
+    { name: "Paul Masamvu", role: "Treasurer", initials: "PM", photo: "/assets/people/paul-masamvu.jpg", linkedin: "https://www.linkedin.com/in/paul-masamvu/", email: "p.masamvu@alustudent.com" },
+    { name: "Gold Adaobi Cole-Okafor", role: "Web Master", initials: "GC", photo: "/assets/people/gold-adaobi-cole-okafor.jpg", linkedin: "https://www.linkedin.com/in/gold-adaobi-cole-439827407/", email: "g.coleokafo@alustudent.com" },
+    { name: "David Parsley", role: "Programs Manager", initials: "DP", photo: "/assets/people/david-parsley.jpg", linkedin: "https://www.linkedin.com/in/parsleydavid/", email: "d.kakhayang@alustudent.com" },
+    { name: "Mike Banda", role: "Graphic Designer", initials: "MB", photo: "/assets/people/mike-banda.jpg", linkedin: "https://www.linkedin.com/in/mike-banda-4a7224445/", email: "m.banda1@alustudent.com" },
   ] },
   { id: "faculty", label: "Faculty & support", roles: [
     { name: "Binusha Balachandran", role: "Institution department head", initials: "BB", photo: "/assets/people/binusha-balachandran.jpg", linkedin: "https://www.linkedin.com/in/binusha-b-22081274/", email: "" },
